@@ -246,16 +246,71 @@ footer::before{content:"";position:absolute;top:0;inset-inline:0;height:1px;back
 .light figure{display:grid;justify-items:center}
 @media(max-width:820px){.hero-meta{gap:6px 18px;font-size:13.5px;margin-top:34px}.kicker::before,.kicker::after{width:28px}}
 .kn{font-weight:800;letter-spacing:.15em}
-footer .mark circle:first-child{stroke:var(--gold);stroke-width:2.5}
 @media(max-width:820px){.hero-in{padding-bottom:88px}}
+
+/* ===== Logo + English alignment fix (Ahmad) ===== */
+/* Hero content aligned to same edge as header in both languages — no LTR shift */
+html[dir="ltr"] .hero-in{padding-left:24px}
+.hero-in{padding-bottom:118px}
+.hero-meta{justify-content:flex-start;text-align:start}
+/* Eyebrow: rule inline so wrapped line starts at the edge, not indented */
+.eyebrow{display:block}
+.eyebrow::before{display:inline-block;vertical-align:middle;margin-inline-end:14px}
+/* Letter-spacing trailing space must not push centred labels off-centre */
+html[lang="en"] .kicker>span:last-child{margin-inline-end:-.28em}
+html[lang="en"] .card-b .en{text-indent:.24em}
+html[lang="en"] .card-b .idx{text-indent:.3em}
+html[lang="en"] .brand small{text-indent:0}
+.kicker .kn{letter-spacing:.15em;margin-inline-end:-.15em}
+html[lang="en"] .eyebrow{text-indent:0}
+/* Centre headings/leads exactly */
+.wrap>h3.title,.wrap>p.lead{margin-inline:auto}
+h3.title{max-width:900px}
+.split h3.title,.split .lead{margin-inline:0}
+/* Steps/cards text perfectly centred in box */
+.step .n,.card-b h4,.card-b p,.spec{text-align:center}
+.spec{padding-inline:6px}
+/* Quote form: labels/inputs start-aligned both dirs, select arrow clear */
+.qgrid>div,.qgrid>label{text-align:start}
+select{padding-inline-end:38px}
+.verify span{text-align:start}
+/* Footer columns aligned to edges both dirs */
+footer .wrap{justify-content:space-between}
+footer .panel-brand{justify-content:flex-start}
+.foot-base span:last-child{letter-spacing:.14em}
+@media(max-width:820px){
+ /* Hero buttons centred, clear of floating WhatsApp below them */
+ .btns{margin-inline:auto;max-width:min(340px,100%)}
+ .hero-in{padding-bottom:150px}
+ .hero-meta{justify-content:center;text-align:center}
+ .eyebrow{font-size:12px}
+ html[lang="en"] .eyebrow{letter-spacing:.22em}
+ .brand h1{font-size:21px}
+ footer .wrap{flex-direction:column;gap:24px}
+ .foot-base{flex-direction:column;gap:4px}
+}
+
+/* WA float must cover nothing: LTR hero-meta text starts after its corner */
+html[dir="ltr"] .hero-meta{padding-left:84px}
+@media(max-width:820px){
+ html[dir="ltr"] .hero-in{padding-left:20px;padding-right:20px}
+ html[dir="ltr"] .hero-meta{padding-left:0}
+ .hero h2{font-size:clamp(34px,10vw,46px);line-height:1.16}
+ .hero p{font-size:16px;line-height:1.85;margin:18px 0 28px}
+ .btn{padding:14px 22px}
+ .hero-in{padding-top:48px}
+}
+
+html[dir="ltr"] .hero-meta{max-width:920px}
+@media(max-width:820px){.hero-meta{padding-inline:64px}html[dir="ltr"] .hero-meta{padding-left:64px}}
 </style></head><body>
 <a class="skip" href="#products" data-i="skip"></a>
 <div class="notice" data-i="notice"></div>
 <header><div class="bar"><div class="brand">
-<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#0a2a20"/><circle cx="50" cy="58" r="26" fill="#c49a4a"/><path d="M50 34c2-10 10-16 20-17-1 11-8 18-18 19" fill="#7fb069"/><path d="M38 58c7-8 17-8 24 0-7 8-17 8-24 0z" fill="#f7f2e7"/></svg>
+<svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="emg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15503a"/><stop offset="1" stop-color="#052219"/></linearGradient><linearGradient id="emau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eed48f"/><stop offset=".55" stop-color="#c49a4a"/><stop offset="1" stop-color="#94702a"/></linearGradient><linearGradient id="emlf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5d9c52"/><stop offset="1" stop-color="#a8d47e"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="url(#emg)"/><circle cx="60" cy="60" r="51.5" fill="none" stroke="url(#emau)" stroke-width="1.7"/><path d="M63 36c1-11 9-19 21-20-1 12-9 20-20 21" fill="url(#emlf)"/><path d="M64 35c5-7 11-12 18-16" fill="none" stroke="#2f6b3a" stroke-width="1.6" stroke-linecap="round"/><path d="M34 87V45l26 24 26-24v42" fill="none" stroke="url(#emau)" stroke-width="10.5" stroke-linejoin="miter"/><path d="M38 97q22 8 44 0" fill="none" stroke="url(#emau)" stroke-width="3" stroke-linecap="round"/></svg>
 <h1><span data-i="brand"></span><small>EL MASRY GROUP · FRESH FRUIT EXPORT</small></h1></div>
 <a class="cta" href="#quote" data-i="cta"></a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></div></header>
-<div class="menu" id="menu" aria-hidden="true"><nav class="panel"><button class="x" id="menuX" aria-label="Close">✕</button><div class="panel-brand"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#0a2a20"/><circle cx="50" cy="58" r="26" fill="#c49a4a"/><path d="M50 34c2-10 10-16 20-17-1 11-8 18-18 19" fill="#7fb069"/><path d="M38 58c7-8 17-8 24 0-7 8-17 8-24 0z" fill="#f7f2e7"/></svg><b data-i="brand"></b></div>
+<div class="menu" id="menu" aria-hidden="true"><nav class="panel"><button class="x" id="menuX" aria-label="Close">✕</button><div class="panel-brand"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="emg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15503a"/><stop offset="1" stop-color="#052219"/></linearGradient><linearGradient id="emau2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eed48f"/><stop offset=".55" stop-color="#c49a4a"/><stop offset="1" stop-color="#94702a"/></linearGradient><linearGradient id="emlf2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5d9c52"/><stop offset="1" stop-color="#a8d47e"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="url(#emg2)"/><circle cx="60" cy="60" r="51.5" fill="none" stroke="url(#emau2)" stroke-width="1.7"/><path d="M63 36c1-11 9-19 21-20-1 12-9 20-20 21" fill="url(#emlf2)"/><path d="M64 35c5-7 11-12 18-16" fill="none" stroke="#2f6b3a" stroke-width="1.6" stroke-linecap="round"/><path d="M34 87V45l26 24 26-24v42" fill="none" stroke="url(#emau2)" stroke-width="10.5" stroke-linejoin="miter"/><path d="M38 97q22 8 44 0" fill="none" stroke="url(#emau2)" stroke-width="3" stroke-linecap="round"/></svg><b data-i="brand"></b></div>
 <a href="#products" data-i="m1"></a><a href="#packing" data-i="m2"></a><a href="#process" data-i="m3"></a><a href="#quote" data-i="m4"></a><a href="#faq" data-i="m5"></a><a href="#contact" data-i="m6"></a>
 <div class="lang"><button id="langAr">العربية</button><button id="langEn">English</button></div>
 <div class="admin"><p data-i="adminNote"></p><button type="button" id="adminBtn" data-i="adminBtn"></button></div></nav></div>
@@ -285,7 +340,7 @@ footer .mark circle:first-child{stroke:var(--gold);stroke-width:2.5}
 <button type="submit" class="send full" id="send" disabled data-i="send"></button></div></form></div></section>
 <section id="faq" class="faq"><div class="wrap"><div class="kicker"><span class="kn">05</span><span data-i="k5"></span></div><h3 class="title" data-i="t5"></h3><div id="faqs"></div></div></section>
 </main>
-<footer id="contact"><div class="wrap"><div><div class="panel-brand" style="border:0;padding:0 0 14px;margin:0"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#0a2a20"/><circle cx="50" cy="58" r="26" fill="#c49a4a"/><path d="M50 34c2-10 10-16 20-17-1 11-8 18-18 19" fill="#7fb069"/><path d="M38 58c7-8 17-8 24 0-7 8-17 8-24 0z" fill="#f7f2e7"/></svg><h4 data-i="brand"></h4></div><p data-i="footText"></p></div><div><p data-i="footLoc"></p><p><a href="#quote" data-i="cta"></a></p></div>
+<footer id="contact"><div class="wrap"><div><div class="panel-brand" style="border:0;padding:0 0 14px;margin:0"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="emg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15503a"/><stop offset="1" stop-color="#052219"/></linearGradient><linearGradient id="emau3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eed48f"/><stop offset=".55" stop-color="#c49a4a"/><stop offset="1" stop-color="#94702a"/></linearGradient><linearGradient id="emlf3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5d9c52"/><stop offset="1" stop-color="#a8d47e"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="url(#emg3)"/><circle cx="60" cy="60" r="51.5" fill="none" stroke="url(#emau3)" stroke-width="1.7"/><path d="M63 36c1-11 9-19 21-20-1 12-9 20-20 21" fill="url(#emlf3)"/><path d="M64 35c5-7 11-12 18-16" fill="none" stroke="#2f6b3a" stroke-width="1.6" stroke-linecap="round"/><path d="M34 87V45l26 24 26-24v42" fill="none" stroke="url(#emau3)" stroke-width="10.5" stroke-linejoin="miter"/><path d="M38 97q22 8 44 0" fill="none" stroke="url(#emau3)" stroke-width="3" stroke-linecap="round"/></svg><h4 data-i="brand"></h4></div><p data-i="footText"></p></div><div><p data-i="footLoc"></p><p><a href="#quote" data-i="cta"></a></p></div>
 <div class="full" style="flex-basis:100%"><nav class="foot-nav"><a href="#products" data-i="m1"></a><a href="#packing" data-i="m2"></a><a href="#process" data-i="m3"></a><a href="#quote" data-i="m4"></a><a href="#faq" data-i="m5"></a></nav>
 <div class="foot-base"><span data-i="footBase"></span><span>EL MASRY GROUP · ALEXANDRIA, EGYPT</span></div></div></div></footer>
 <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.6l1 2.4c.1.2.1.4 0 .6l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.6.1.8-.1l1.1-1.3c.2-.3.5-.2.8-.1l2.4 1.1c.3.2.6.3.6.5.1.1.1.8-.1 1.5z"/></svg></a>
